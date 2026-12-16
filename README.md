@@ -1,4 +1,6 @@
-# Optimiseur Windows
+<img src="logo.png" alt="" width="96">
+
+# Plume
 
 Petit logiciel (Windows 10 / 11) qui libère de la place et allège le PC. Vous choisissez tout :
 ce qu'il faut nettoyer, quelles applications désinstaller et quels programmes laisser tourner en arrière-plan.

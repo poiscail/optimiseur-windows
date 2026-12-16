@@ -812,7 +812,7 @@ function New-Tab([string]$Title, [System.Windows.Forms.Control[]]$Controls) {
 }
 
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'Optimiseur Windows'
+$form.Text = 'Plume'
 $form.Size = New-Object System.Drawing.Size(1100, 800)
 $form.MinimumSize = New-Object System.Drawing.Size(860, 580)
 $form.StartPosition = 'CenterScreen'
@@ -822,7 +822,7 @@ $header = New-Object System.Windows.Forms.Panel
 $header.Dock = 'Top'; $header.Height = 66
 $header.BackColor = [System.Drawing.Color]::FromArgb(0, 95, 184)
 $title = New-Object System.Windows.Forms.Label
-$title.Text = 'Optimiseur Windows'; $title.ForeColor = 'White'; $title.AutoSize = $true
+$title.Text = 'Plume'; $title.ForeColor = 'White'; $title.AutoSize = $true
 $title.Font = New-Object System.Drawing.Font('Segoe UI Semibold', 16); $title.Location = '14,6'
 $Summary = New-Object System.Windows.Forms.Label
 $Summary.ForeColor = [System.Drawing.Color]::FromArgb(220, 235, 255); $Summary.AutoSize = $true; $Summary.Location = '17,40'
@@ -935,14 +935,14 @@ function New-RestorePoint {
     } catch {
         Write-Log "Échec du point de restauration : $($_.Exception.Message)"
         $r = [System.Windows.Forms.MessageBox]::Show("Le point de restauration n'a pas pu être créé.`n`nContinuer quand même ?",
-                'Optimiseur Windows', 'YesNo', 'Warning')
+                'Plume', 'YesNo', 'Warning')
         return ($r -eq 'Yes')
     } finally { Remove-Job $job -Force -ErrorAction SilentlyContinue }
 }
 
 # Demande confirmation, passe en mode occupé et crée le point de restauration (une fois par session).
 function Confirm-Start([string]$Message) {
-    $r = [System.Windows.Forms.MessageBox]::Show($Message, 'Optimiseur Windows', 'OKCancel', 'Information')
+    $r = [System.Windows.Forms.MessageBox]::Show($Message, 'Plume', 'OKCancel', 'Information')
     if ($r -ne 'OK') { return $false }
     Set-Busy $true
     if ($chkRestore.Checked -and -not $script:RestoreDone) {
@@ -993,7 +993,7 @@ $btnNone.Add_Click({ foreach ($i in $list.Items) { $i.Checked = $false } })
 
 $btnRun.Add_Click({
     $selected = @($list.CheckedItems | ForEach-Object { $_.Tag })
-    if (-not $selected) { [void][System.Windows.Forms.MessageBox]::Show('Aucune action cochée.', 'Optimiseur Windows'); return }
+    if (-not $selected) { [void][System.Windows.Forms.MessageBox]::Show('Aucune action cochée.', 'Plume'); return }
     $startFree = Get-FreeSpace
     if (-not (Confirm-Start "$($selected.Count) action(s) vont être appliquées.`n`nFermez vos navigateurs et enregistrez votre travail avant de continuer.")) { return }
 
@@ -1013,7 +1013,7 @@ $btnRun.Add_Click({
 
     $r = [System.Windows.Forms.MessageBox]::Show(
         "Optimisation terminée !`n`nEspace libéré : $(Format-Size $total)`n`nUn redémarrage est nécessaire pour appliquer tous les réglages. Redémarrer maintenant ?",
-        'Optimiseur Windows', 'YesNo', 'Information')
+        'Plume', 'YesNo', 'Information')
     if ($r -eq 'Yes') { Restart-Computer -Force }
 })
 
@@ -1029,7 +1029,7 @@ $btnAppsNone.Add_Click({ foreach ($r in $script:AppRows) { $r.Checked = $false }
 
 $btnUninstall.Add_Click({
     $selected = @($script:AppRows | Where-Object Checked)
-    if (-not $selected) { [void][System.Windows.Forms.MessageBox]::Show('Aucune application cochée.', 'Optimiseur Windows'); return }
+    if (-not $selected) { [void][System.Windows.Forms.MessageBox]::Show('Aucune application cochée.', 'Plume'); return }
     if (-not (Confirm-Start "Ces $($selected.Count) application(s) vont être désinstallées :`n`n$(Format-NameList $selected)")) { return }
 
     $progress.Maximum = $selected.Count; $progress.Value = 0
@@ -1044,7 +1044,7 @@ $btnUninstall.Add_Click({
     # Beaucoup de désinstalleurs (Steam, Inno Setup, NSIS) rendent la main avant d'avoir fini.
     if ($selected | Where-Object Kind -eq 'win32') {
         [void][System.Windows.Forms.MessageBox]::Show("Terminez les fenêtres de désinstallation encore ouvertes, puis cliquez sur OK pour actualiser la liste.",
-            'Optimiseur Windows', 'OK', 'Information')
+            'Plume', 'OK', 'Information')
     }
     Set-Busy $false
     Import-AppRows
@@ -1059,7 +1059,7 @@ $btnTaskMgr.Add_Click({ Start-Process taskmgr.exe -ArgumentList '/7 /startup' })
 function Invoke-BgChange([bool]$Disable) {
     $selected = @($script:BgRows | Where-Object { $_.Checked -and $_.Disabled -ne $Disable })
     if (-not $selected) {
-        [void][System.Windows.Forms.MessageBox]::Show("Cochez au moins une ligne $(if ($Disable) { 'active' } else { 'désactivée' }).", 'Optimiseur Windows')
+        [void][System.Windows.Forms.MessageBox]::Show("Cochez au moins une ligne $(if ($Disable) { 'active' } else { 'désactivée' }).", 'Plume')
         return
     }
     $verb = if ($Disable) { 'désactivés' } else { 'réactivés' }
